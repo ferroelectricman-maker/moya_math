@@ -144,6 +144,8 @@ h1,h2,h3,p{margin:0}
 .home-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .rankline{font-weight:800;color:var(--ink-dim);font-size:.95rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .rankline b{color:#fff}
+.credit{margin-top:auto;padding-top:16px;max-width:34em;font-weight:800;font-size:.85rem;line-height:1.35;color:var(--ink-dim);text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.home .wrap>.credit{flex:none}
 
 /* ---------- Select ---------- */
 .s-head{display:flex;align-items:center;gap:12px}
@@ -576,6 +578,7 @@ h1,h2,h3,p{margin:0}
         <button class="btn-soft" id="btn-boss">Boss battles <b id="h-boss"></b></button>
       </div>
       <p class="rankline"><b id="h-rank"></b> &middot; <span id="h-next"></span></p>
+      <p class="credit">Created and Designed by Moya Dean with help from Ciara Dean, Julian Dean and Claude.</p>
     </div>
   </section>
 
@@ -928,6 +931,15 @@ var CHARS={
    '<circle cx="60" cy="56" r="16" fill="#26263a"/><circle cx="140" cy="56" r="16" fill="#26263a"/><ellipse cx="100" cy="90" rx="48" ry="42" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="1.5"/>'+
    '<ellipse cx="79" cy="89" rx="13" ry="16" fill="#26263a" transform="rotate(22 79 89)"/><ellipse cx="121" cy="89" rx="13" ry="16" fill="#26263a" transform="rotate(-22 121 89)"/>'+
    '<ellipse cx="100" cy="109" rx="17" ry="12" fill="#f1f1f8"/>'+EYES+BLUSH+'<ellipse cx="100" cy="102" rx="6.5" ry="4.5" fill="#26263a"/>'+mouth(112)};}},
+ duck:{name:'Ciara',tag:'The cheeky duck',price:500,draw:function(){return{
+  back:'<path d="M132 190 Q170 196 176 170 Q158 176 130 176Z" fill="#ffc21f"/>',
+  front:'<path d="M66 208 Q80 200 94 208 Q90 214 80 214 Q70 214 66 208Z" fill="#ff8a1f"/><path d="M106 208 Q120 200 134 208 Q130 214 120 214 Q110 214 106 208Z" fill="#ff8a1f"/>'+
+   '<ellipse cx="100" cy="168" rx="38" ry="38" fill="#ffd633"/><ellipse cx="100" cy="177" rx="22" ry="26" fill="#fff0a0"/>'+
+   '<ellipse cx="64" cy="166" rx="12" ry="22" fill="#ffc21f" transform="rotate(14 64 166)"/><ellipse cx="136" cy="166" rx="12" ry="22" fill="#ffc21f" transform="rotate(-14 136 166)"/>'+
+   '<path d="M92 50 Q90 34 100 30 Q98 40 104 44 Q112 34 118 38 Q110 46 108 52Z" fill="#ffc21f"/>'+
+   '<ellipse cx="100" cy="90" rx="48" ry="42" fill="#ffd633"/><ellipse cx="100" cy="76" rx="30" ry="14" fill="#ffe56b" opacity=".6"/>'+EYES+BLUSH+
+   '<ellipse cx="100" cy="104" rx="19" ry="9" fill="#ff9a1f"/><ellipse cx="100" cy="102" rx="12" ry="4" fill="#ffb84d" opacity=".7"/><circle cx="94" cy="102" r="1.6" fill="#b85a00"/><circle cx="106" cy="102" r="1.6" fill="#b85a00"/>'+
+   '<g class="mouth"><g class="m-smile"></g><path class="m-open" d="M86 108 Q100 124 114 108Z" fill="#e07a10"/><ellipse class="m-oops" cx="100" cy="113" rx="5" ry="3.4" fill="#b85a00"/></g>'};}},
  unicorn:{name:'Sparkle',tag:'The dreamy unicorn',price:300,draw:function(){return{
   back:'<path d="M130 182 Q192 198 184 136 Q176 170 128 170Z" fill="#b685ff"/><path d="M130 178 Q174 186 174 152 Q166 172 128 170Z" fill="#ff7ac6"/>',
   front:'<ellipse cx="100" cy="170" rx="34" ry="36" fill="#fff6ff"/><ellipse cx="100" cy="177" rx="20" ry="26" fill="#f1defb"/><ellipse cx="80" cy="206" rx="15" ry="8" fill="#d9c2ff"/><ellipse cx="120" cy="206" rx="15" ry="8" fill="#d9c2ff"/>'+
@@ -976,7 +988,7 @@ var ACC={
  glow:{name:'Golden Glow',slot:'aura',price:220,back:'<g class="aura"><circle cx="100" cy="120" r="94" fill="#ffd23d" opacity=".16"/><circle cx="100" cy="120" r="80" fill="#ffd23d" opacity=".2"/><circle cx="100" cy="120" r="66" fill="#fff3a0" opacity=".24"/></g>'},
  sparkles:{name:'Sparkle Ring',slot:'aura',price:180,back:'<g class="aura">'+ringSparkles()+'</g>'}
 };
-var CHAR_IDS=['tiger','dragon','owl','robot','panda','unicorn'], ACC_IDS=Object.keys(ACC);
+var CHAR_IDS=['tiger','dragon','owl','robot','panda','unicorn','duck'], ACC_IDS=Object.keys(ACC);
 function charSVG(id,equip,only){
   var ch=CHARS[id]||CHARS.tiger,d=ch.draw(),eq={};
   if(only){eq[ACC[only].slot]=only;}else{eq=equip||{};}
